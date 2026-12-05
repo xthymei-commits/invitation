@@ -186,15 +186,6 @@
       <p class="text-[11px] tracking-[0.25em] text-[#A68256] uppercase mb-2">Invitation</p>
       <h2 class="font-serif-kr text-lg font-bold text-[#43342B] mb-5">소중한 분들을 초대합니다</h2>
 
-      <div class="max-w-[260px] mx-auto mb-6 rounded-2xl overflow-hidden border-4 border-white shadow-md bg-[#EFE9DF]">
-        <img
-          id="greetingHanbokImg"
-          src="data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 300 400'><rect width='300' height='400' fill='%23EFE9DF'/><text x='50%25' y='50%25' dominant-baseline='middle' text-anchor='middle' fill='%239C8A7D' font-family='sans-serif' font-size='14'>photo 폴더 이미지</text></svg>"
-          alt="한복을 곱게 차려입은 아린이 돌사진"
-          class="w-full h-auto max-w-full block object-cover aspect-[3/4]"
-        />
-      </div>
-
       <p id="greetingText" class="font-serif-kr text-[14.5px] leading-[2] text-[#57453A] whitespace-pre-line">
 열 달의 설렘 끝에 만난 작은 천사가
 어느덧 건강하고 밝게 자라
@@ -867,16 +858,13 @@
         grid.innerHTML = list
           .map(function (photo, idx) {
             const spanClass = list.length === 1 ? 'col-span-2 aspect-[4/5]' : 'aspect-[4/5]';
-            const initialSrc = "data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 300 400'><rect width='300' height='400' fill='%23EFE9DF'/><text x='50%25' y='50%25' dominant-baseline='middle' text-anchor='middle' fill='%239C8A7D' font-family='sans-serif' font-size='14'>photo 폴더 이미지</text></svg>";
             return (
               '<button type="button" data-photo-idx="' +
               idx +
               '" class="gallery-item group relative overflow-hidden rounded-2xl bg-[#EAE2D6] border border-[#E7DDD0] shadow-xs text-left ' +
               spanClass +
               '">' +
-              '<img src="' +
-              initialSrc +
-              '" data-primary="' +
+              '<img data-primary="' +
               photo.src +
               '" alt="' +
               photo.caption +
@@ -892,7 +880,7 @@
           .join('');
         grid.querySelectorAll('.gallery-photo-img').forEach(function (imgEl) {
           const primary = imgEl.getAttribute('data-primary');
-          if (primary) resolvePhotoUrl(imgEl, primary, imgEl.src);
+          if (primary) loadDirectPhoto(imgEl, primary);
         });
       }
 
@@ -911,8 +899,7 @@
         const photo = list[state.lightboxIndex];
         if (!photo) return;
         const lbImg = document.getElementById('lightboxImg');
-        lbImg.src = "data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 300 400'><rect width='300' height='400' fill='%23EFE9DF'/><text x='50%25' y='50%25' dominant-baseline='middle' text-anchor='middle' fill='%239C8A7D' font-family='sans-serif' font-size='14'>photo 폴더 이미지</text></svg>";
-        resolvePhotoUrl(lbImg, photo.src, "data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 300 400'><rect width='300' height='400' fill='%23EFE9DF'/><text x='50%25' y='50%25' dominant-baseline='middle' text-anchor='middle' fill='%239C8A7D' font-family='sans-serif' font-size='14'>photo 폴더 이미지</text></svg>");
+        loadDirectPhoto(lbImg, photo.src);
         document.getElementById('lightboxImg').alt = photo.caption;
         document.getElementById('lightboxCaption').textContent = photo.caption;
         document.getElementById('lightboxCounter').textContent =
@@ -1284,55 +1271,22 @@
       renderInfo();
       renderCalendar();
       startCountdown();
-      function buildPhotoCandidates(path) {
-        const candidates = [
-          path,
-          path.replace(/\.jpg$/i, '.JPG'),
-          path.replace(/\.jpg$/i, '.jpeg'),
-          path.replace(/\.jpg$/i, '.png')
-        ];
-        // Also support unpadded numbers (photo/1.jpg) or uppercase MAIN
-        const m = path.match(/^photo\/0(\d)\.jpg$/i);
-        if (m) {
-          candidates.push('photo/' + m[1] + '.jpg', 'photo/' + m[1] + '.JPG', 'photo/' + m[1] + '.jpeg');
-        }
-        if (/main\.jpg$/i.test(path)) {
-          candidates.push('photo/MAIN.jpg', 'photo/MAIN.JPG', 'photo/MAIN.jpeg');
-        }
-        if (/hanbok\.jpg$/i.test(path)) {
-          candidates.push('photo/HANBOK.jpg', 'photo/HANBOK.JPG', 'photo/HANBOK.jpeg');
-        }
-        if (/doljabi\.jpg$/i.test(path)) {
-          candidates.push('photo/DOLJABI.jpg', 'photo/DOLJABI.JPG', 'photo/DOLJABI.jpeg');
-        }
-        return Array.from(new Set(candidates));
-      }
-
-      function resolvePhotoUrl(targetImg, path, fallbackSrc) {
-        const candidates = buildPhotoCandidates(path);
-        let idx = 0;
-        const probe = new Image();
-        probe.onload = function () {
-          targetImg.src = candidates[idx];
-        };
-        probe.onerror = function () {
-          idx += 1;
-          if (idx < candidates.length) {
-            probe.src = candidates[idx];
-          } else if (fallbackSrc) {
-            targetImg.src = fallbackSrc;
+      function loadDirectPhoto(targetImg, path) {
+        if (!targetImg) return;
+        targetImg.onerror = function () {
+          if (!targetImg.dataset.triedUpper) {
+            targetImg.dataset.triedUpper = '1';
+            targetImg.src = path.replace(/\.jpg$/i, '.JPG');
           }
         };
-        probe.src = candidates[0];
+        delete targetImg.dataset.triedUpper;
+        targetImg.src = path;
       }
 
       function setPhotoWithCaseFallback(imgId, path) {
-        const el = document.getElementById(imgId);
-        if (!el) return;
-        resolvePhotoUrl(el, path, el.src);
+        loadDirectPhoto(document.getElementById(imgId), path);
       }
       setPhotoWithCaseFallback('heroCoverImg', 'photo/main.jpg');
-      setPhotoWithCaseFallback('greetingHanbokImg', 'photo/hanbok.jpg');
       setPhotoWithCaseFallback('doljabiBannerImg', 'photo/doljabi.jpg');
       renderGallery();
       renderDoljabi();

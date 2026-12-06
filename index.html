@@ -4,6 +4,12 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>최아린 첫 번째 생일 초대장 · 2027년 1월 2일 호텔 수성 신관 5층 포시즌스</title>
+  <meta name="description" content="2027년 1월 2일(토) 오후 5시 · 대구 호텔 수성 신관 5층 포시즌스" />
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="사랑하는 우리 아린이의 첫 번째 생일에 초대합니다" />
+  <meta property="og:description" content="2027. 01. 02 (토) 오후 5시 · 호텔 수성 신관 5층 포시즌스" />
+  <meta property="og:image" content="photo/main.jpg" />
+  <meta name="twitter:card" content="summary_large_image" />
   <script src="https://cdn.tailwindcss.com/3.4.17"></script>
   <script src="https://unpkg.com/lucide@0.460.0/dist/umd/lucide.min.js"></script>
   <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.9.3/dist/confetti.browser.min.js"></script>
@@ -142,7 +148,7 @@
         First Birthday Invitation
       </p>
       <h1 class="font-serif-kr text-2xl sm:text-[26px] font-bold text-[#43342B] leading-snug mb-1.5">
-        <span id="heroBabyName">사랑하는 우리 아기</span>아린의<br />첫 번째 생일에 초대합니다
+        사랑하는 우리 <span id="heroBabyName">아린</span>이의<br />첫 번째 생일에 초대합니다
       </h1>
       <p class="text-xs text-[#8C796B] tracking-wide mb-6">
         2027. 01. 02 (토) 오후 5시 · 호텔 수성 신관 5층 포시즌스
@@ -275,27 +281,64 @@
       </div>
     </section>
 
-    <!-- 포토 갤러리 (6장 전체) -->
+    <!-- 포토 갤러리 (22장) -->
     <section id="gallery" class="px-6 py-11 bg-[#F3ECE1]/55 border-y border-[#E7DDD0]/80">
       <div class="text-center mb-6">
         <div class="section-divider">
           <i data-lucide="camera" class="w-3.5 h-3.5"></i>
         </div>
         <p class="text-[11px] tracking-[0.25em] text-[#A68256] uppercase mb-1.5">Gallery</p>
-        <h2 class="font-serif-kr text-lg font-bold text-[#43342B]">행복했던 1년의 순간들</h2>
+        <h2 class="font-serif-kr text-lg font-bold text-[#43342B]">꺄르르 웃던 날들</h2>
         <p class="text-xs text-[#8C796B] mt-1">사진을 누르면 크게 보실 수 있습니다</p>
       </div>
 
       <!-- 테마 필터 탭 -->
       <div class="flex items-center justify-center gap-1.5 flex-wrap mb-5" role="tablist" aria-label="사진 테마 필터">
-        <button type="button" data-filter="all" class="gallery-filter-btn px-3 py-1.5 rounded-full text-xs font-medium bg-[#5C4638] text-[#FAF7F2] transition">전체 (18)</button>
+        <button type="button" data-filter="all" class="gallery-filter-btn px-3 py-1.5 rounded-full text-xs font-medium bg-[#5C4638] text-[#FAF7F2] transition">전체 (22)</button>
         <button type="button" data-filter="cottage" class="gallery-filter-btn px-3 py-1.5 rounded-full text-xs font-medium bg-white text-[#6B5344] border border-[#E2D6C5] hover:bg-[#F3ECE1] transition">코티지 (8)</button>
         <button type="button" data-filter="hanbok" class="gallery-filter-btn px-3 py-1.5 rounded-full text-xs font-medium bg-white text-[#6B5344] border border-[#E2D6C5] hover:bg-[#F3ECE1] transition">돌사진 (5)</button>
         <button type="button" data-filter="christmas" class="gallery-filter-btn px-3 py-1.5 rounded-full text-xs font-medium bg-white text-[#6B5344] border border-[#E2D6C5] hover:bg-[#F3ECE1] transition">크리스마스 (5)</button>
+        <button type="button" data-filter="day100" class="gallery-filter-btn px-3 py-1.5 rounded-full text-xs font-medium bg-white text-[#6B5344] border border-[#E2D6C5] hover:bg-[#F3ECE1] transition">100일 (4)</button>
       </div>
 
       <!-- 갤러리 그리드 -->
       <div id="galleryGrid" class="grid grid-cols-2 gap-2.5"></div>
+    </section>
+
+    <!-- 우리 아이의 열두 달 (M01~M12.JPG) -->
+    <section id="monthly" class="px-6 py-11 bg-[#FAF7F2] border-b border-[#E7DDD0]/80">
+      <div class="text-center mb-6">
+        <div class="section-divider">
+          <i data-lucide="calendar" class="w-3.5 h-3.5"></i>
+        </div>
+        <p class="text-[11px] tracking-[0.25em] text-[#A68256] uppercase mb-1.5">Twelve Months</p>
+        <h2 class="font-serif-kr text-lg font-bold text-[#43342B]">우리 아이의 열두 달</h2>
+        <p class="text-xs text-[#8C796B] mt-1">한 바퀴를 돌아 첫 생일이 되었어요</p>
+      </div>
+
+      <!-- 위: 선택된 월 큰 사진 뷰어 -->
+      <div class="bg-white rounded-2xl border border-[#E7DDD0] p-3 shadow-sm mb-4">
+        <div class="relative aspect-[4/5] rounded-xl overflow-hidden bg-[#EFE9DF]">
+          <img
+            id="monthlyMainImg"
+            alt="우리 아이의 열두 달 대표 사진"
+            class="w-full h-full object-cover block transition-opacity duration-200"
+          />
+          <div class="absolute top-3 left-3 px-2.5 py-1 rounded-full bg-[#43342B]/80 text-[#FAF7F2] text-xs font-semibold backdrop-blur-xs">
+            <span id="monthlyActiveBadge">1개월</span>
+          </div>
+          <button id="btnMonthlyPrev" type="button" class="absolute left-2 top-1/2 -translate-y-1/2 p-2 rounded-full bg-black/35 text-white hover:bg-black/55 transition" aria-label="이전 달">
+            <i data-lucide="chevron-left" class="w-4 h-4"></i>
+          </button>
+          <button id="btnMonthlyNext" type="button" class="absolute right-2 top-1/2 -translate-y-1/2 p-2 rounded-full bg-black/35 text-white hover:bg-black/55 transition" aria-label="다음 달">
+            <i data-lucide="chevron-right" class="w-4 h-4"></i>
+          </button>
+        </div>
+        <p id="monthlyActiveCaption" class="text-center font-serif-kr text-xs text-[#5C4638] mt-2.5">1개월의 기록</p>
+      </div>
+
+      <!-- 아래: 12개 썸네일 그리드 -->
+      <div id="monthlyThumbs" class="grid grid-cols-4 gap-2"></div>
     </section>
 
     <!-- 돌잡이 예상 투표 미니 이벤트 -->
@@ -542,25 +585,25 @@
       const PHOTOS = [
         {
                 "id": "p6",
-                "src": "photo/6.jpg",
+                "src": "photo/06.jpg",
                 "category": "cottage",
                 "caption": "코티지 · 아린이 #1"
         },
         {
                 "id": "p7",
-                "src": "photo/7.jpg",
+                "src": "photo/07.jpg",
                 "category": "cottage",
                 "caption": "코티지 · 아린이 #2"
         },
         {
                 "id": "p8",
-                "src": "photo/8.jpg",
+                "src": "photo/08.jpg",
                 "category": "cottage",
                 "caption": "코티지 · 아린이 #3"
         },
         {
                 "id": "p9",
-                "src": "photo/9.jpg",
+                "src": "photo/09.jpg",
                 "category": "cottage",
                 "caption": "코티지 · 아린이 #4"
         },
@@ -620,33 +663,57 @@
         },
         {
                 "id": "p1",
-                "src": "photo/1.jpg",
+                "src": "photo/01.jpg",
                 "category": "christmas",
                 "caption": "크리스마스 · 아린이 #1"
         },
         {
                 "id": "p2",
-                "src": "photo/2.jpg",
+                "src": "photo/02.jpg",
                 "category": "christmas",
                 "caption": "크리스마스 · 아린이 #2"
         },
         {
                 "id": "p3",
-                "src": "photo/3.jpg",
+                "src": "photo/03.jpg",
                 "category": "christmas",
                 "caption": "크리스마스 · 아린이 #3"
         },
         {
                 "id": "p4",
-                "src": "photo/4.jpg",
+                "src": "photo/04.jpg",
                 "category": "christmas",
                 "caption": "크리스마스 · 아린이 #4"
         },
         {
                 "id": "p5",
-                "src": "photo/5.jpg",
+                "src": "photo/05.jpg",
                 "category": "christmas",
                 "caption": "크리스마스 · 아린이 #5"
+        },
+        {
+                "id": "p19",
+                "src": "photo/19.jpg",
+                "category": "day100",
+                "caption": "100일 · 아린이 #1"
+        },
+        {
+                "id": "p20",
+                "src": "photo/20.jpg",
+                "category": "day100",
+                "caption": "100일 · 아린이 #2"
+        },
+        {
+                "id": "p21",
+                "src": "photo/21.jpg",
+                "category": "day100",
+                "caption": "100일 · 아린이 #3"
+        },
+        {
+                "id": "p22",
+                "src": "photo/22.jpg",
+                "category": "day100",
+                "caption": "100일 · 아린이 #4"
         }
 ];
 
@@ -765,7 +832,7 @@
 
       function renderInfo() {
         const info = state.info;
-        document.getElementById('heroBabyName').textContent = info.babyName || DEFAULT_INFO.babyName;
+        document.getElementById('heroBabyName').textContent = '아린';
         document.getElementById('doljabiBabyName').textContent = info.babyName || DEFAULT_INFO.babyName;
 
         const hallText = info.hallName ? info.hallName : '신관 5층 포시즌스';
@@ -1106,7 +1173,75 @@
                   'gallery-filter-btn px-3 py-1.5 rounded-full text-xs font-medium bg-white text-[#6B5344] border border-[#E2D6C5] hover:bg-[#F3ECE1] transition';
               }
             });
-            renderGallery();
+      
+      const MONTHLY_TWELVE = Array.from({ length: 12 }, function (_, idx) {
+        const m = idx + 1;
+        const code = 'M' + String(m).padStart(2, '0');
+        return {
+          month: m,
+          label: m + '개월',
+          src: 'photo/' + code + '.JPG',
+          caption: m + '개월의 기록'
+        };
+      });
+      let activeMonthIdx = 0;
+
+      function renderMonthlyViewer() {
+        const current = MONTHLY_TWELVE[activeMonthIdx] || MONTHLY_TWELVE[0];
+        const mainImg = document.getElementById('monthlyMainImg');
+        loadDirectPhoto(mainImg, current.src);
+        document.getElementById('monthlyActiveBadge').textContent = current.label;
+        document.getElementById('monthlyActiveCaption').textContent = current.caption;
+
+        const thumbsEl = document.getElementById('monthlyThumbs');
+        thumbsEl.innerHTML = MONTHLY_TWELVE.map(function (item, idx) {
+          const isSelected = idx === activeMonthIdx;
+          const borderCls = isSelected
+            ? 'ring-2 ring-[#C29F74] border-[#C29F74] scale-[1.02]'
+            : 'border-[#E2D6C5] opacity-85 hover:opacity-100';
+          return (
+            '<button type="button" data-month-idx="' +
+            idx +
+            '" class="monthly-thumb-btn relative aspect-square rounded-xl overflow-hidden bg-[#EFE9DF] border transition ' +
+            borderCls +
+            '">' +
+            '<img data-m-src="' +
+            item.src +
+            '" alt="' +
+            item.label +
+            '" class="monthly-thumb-img w-full h-full object-cover block" loading="lazy" />' +
+            '<span class="absolute inset-x-0 bottom-0 bg-black/55 text-white text-[10px] font-medium py-0.5 text-center">' +
+            item.label +
+            '</span>' +
+            '</button>'
+          );
+        }).join('');
+
+        thumbsEl.querySelectorAll('.monthly-thumb-img').forEach(function (imgEl) {
+          const mSrc = imgEl.getAttribute('data-m-src');
+          if (mSrc) loadDirectPhoto(imgEl, mSrc);
+        });
+      }
+
+      document.getElementById('monthlyThumbs').addEventListener('click', function (e) {
+        const btn = e.target.closest('[data-month-idx]');
+        if (!btn) return;
+        activeMonthIdx = Number(btn.getAttribute('data-month-idx'));
+        renderMonthlyViewer();
+      });
+
+      document.getElementById('btnMonthlyPrev').addEventListener('click', function () {
+        activeMonthIdx = (activeMonthIdx - 1 + 12) % 12;
+        renderMonthlyViewer();
+      });
+
+      document.getElementById('btnMonthlyNext').addEventListener('click', function () {
+        activeMonthIdx = (activeMonthIdx + 1) % 12;
+        renderMonthlyViewer();
+      });
+
+      renderGallery();
+      renderMonthlyViewer();
           });
         });
 
@@ -1274,12 +1409,15 @@
       function loadDirectPhoto(targetImg, path) {
         if (!targetImg) return;
         targetImg.onerror = function () {
-          if (!targetImg.dataset.triedUpper) {
-            targetImg.dataset.triedUpper = '1';
-            targetImg.src = path.replace(/\.jpg$/i, '.JPG');
+          if (!targetImg.dataset.triedAlt) {
+            targetImg.dataset.triedAlt = '1';
+            const altPath = /\.JPG$/.test(path)
+              ? path.replace(/\.JPG$/, '.jpg')
+              : path.replace(/\.jpg$/i, '.JPG');
+            targetImg.src = altPath;
           }
         };
-        delete targetImg.dataset.triedUpper;
+        delete targetImg.dataset.triedAlt;
         targetImg.src = path;
       }
 

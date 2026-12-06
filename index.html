@@ -148,7 +148,7 @@
         First Birthday Invitation
       </p>
       <h1 class="font-serif-kr text-2xl sm:text-[26px] font-bold text-[#43342B] leading-snug mb-1.5">
-        사랑하는 우리 <span id="heroBabyName">아린</span>이의<br />첫 번째 생일에 초대합니다
+        사랑스러운 우리 <span id="heroBabyName">아린</span>이의<br />첫 번째 생일에 초대합니다
       </h1>
       <p class="text-xs text-[#8C796B] tracking-wide mb-6">
         2027. 01. 02 (토) 오후 5시 · 호텔 수성 신관 5층 포시즌스
@@ -338,7 +338,7 @@
       </div>
 
       <!-- 아래: 12개 썸네일 그리드 -->
-      <div id="monthlyThumbs" class="grid grid-cols-4 gap-2"></div>
+      <div id="monthlyThumbs" class="grid grid-cols-6 gap-1.5"></div>
     </section>
 
     <!-- 돌잡이 예상 투표 미니 이벤트 -->
@@ -1180,46 +1180,66 @@
         return {
           month: m,
           label: m + '개월',
-          src: 'photo/' + code + '.JPG',
+          src: 'photo/' + code + '.jpg',
           caption: m + '개월의 기록'
         };
       });
       let activeMonthIdx = 0;
 
-      function renderMonthlyViewer() {
-        const current = MONTHLY_TWELVE[activeMonthIdx] || MONTHLY_TWELVE[0];
-        const mainImg = document.getElementById('monthlyMainImg');
-        loadDirectPhoto(mainImg, current.src);
-        document.getElementById('monthlyActiveBadge').textContent = current.label;
-        document.getElementById('monthlyActiveCaption').textContent = current.caption;
-
+      let monthlyThumbsBuilt = false;
+      function buildMonthlyThumbsOnce() {
+        if (monthlyThumbsBuilt) return;
         const thumbsEl = document.getElementById('monthlyThumbs');
+        if (!thumbsEl) return;
         thumbsEl.innerHTML = MONTHLY_TWELVE.map(function (item, idx) {
-          const isSelected = idx === activeMonthIdx;
-          const borderCls = isSelected
-            ? 'ring-2 ring-[#C29F74] border-[#C29F74] scale-[1.02]'
-            : 'border-[#E2D6C5] opacity-85 hover:opacity-100';
           return (
             '<button type="button" data-month-idx="' +
             idx +
-            '" class="monthly-thumb-btn relative aspect-square rounded-xl overflow-hidden bg-[#EFE9DF] border transition ' +
-            borderCls +
-            '">' +
+            '" class="monthly-thumb-btn relative aspect-square rounded-lg overflow-hidden bg-[#EFE9DF] border transition border-[#E2D6C5] opacity-85 hover:opacity-100">' +
             '<img data-m-src="' +
             item.src +
             '" alt="' +
             item.label +
-            '" class="monthly-thumb-img w-full h-full object-cover block" loading="lazy" />' +
-            '<span class="absolute inset-x-0 bottom-0 bg-black/55 text-white text-[10px] font-medium py-0.5 text-center">' +
+            '" class="monthly-thumb-img w-full h-full object-cover block" />' +
+            '<span class="absolute inset-x-0 bottom-0 bg-black/55 text-white text-[9px] font-medium py-0.5 text-center leading-tight">' +
             item.label +
             '</span>' +
             '</button>'
           );
         }).join('');
 
-        thumbsEl.querySelectorAll('.monthly-thumb-img').forEach(function (imgEl) {
+        thumbsEl.querySelectorAll('.monthly-thumb-img').forEach(function (imgEl, idx) {
           const mSrc = imgEl.getAttribute('data-m-src');
-          if (mSrc) loadDirectPhoto(imgEl, mSrc);
+          if (mSrc) {
+            imgEl.addEventListener('load', function () {
+              MONTHLY_TWELVE[idx].resolvedSrc = imgEl.currentSrc || imgEl.src;
+            });
+            loadDirectPhoto(imgEl, mSrc);
+          }
+        });
+        monthlyThumbsBuilt = true;
+      }
+
+      function renderMonthlyViewer() {
+        buildMonthlyThumbsOnce();
+        const current = MONTHLY_TWELVE[activeMonthIdx] || MONTHLY_TWELVE[0];
+        const mainImg = document.getElementById('monthlyMainImg');
+        if (current.resolvedSrc) {
+          mainImg.src = current.resolvedSrc;
+        } else {
+          loadDirectPhoto(mainImg, current.src);
+        }
+        document.getElementById('monthlyActiveBadge').textContent = current.label;
+        document.getElementById('monthlyActiveCaption').textContent = current.caption;
+
+        document.querySelectorAll('#monthlyThumbs .monthly-thumb-btn').forEach(function (btn, idx) {
+          if (idx === activeMonthIdx) {
+            btn.className =
+              'monthly-thumb-btn relative aspect-square rounded-lg overflow-hidden bg-[#EFE9DF] border transition ring-2 ring-[#C29F74] border-[#C29F74] scale-[1.03] opacity-100';
+          } else {
+            btn.className =
+              'monthly-thumb-btn relative aspect-square rounded-lg overflow-hidden bg-[#EFE9DF] border transition border-[#E2D6C5] opacity-80 hover:opacity-100';
+          }
         });
       }
 

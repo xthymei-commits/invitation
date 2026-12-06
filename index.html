@@ -289,9 +289,9 @@
       <!-- 테마 필터 탭 -->
       <div class="flex items-center justify-center gap-1.5 flex-wrap mb-5" role="tablist" aria-label="사진 테마 필터">
         <button type="button" data-filter="all" class="gallery-filter-btn px-3 py-1.5 rounded-full text-xs font-medium bg-[#5C4638] text-[#FAF7F2] transition">전체 (18)</button>
-        <button type="button" data-filter="forest" class="gallery-filter-btn px-3 py-1.5 rounded-full text-xs font-medium bg-white text-[#6B5344] border border-[#E2D6C5] hover:bg-[#F3ECE1] transition">숲속 동화 (6)</button>
-        <button type="button" data-filter="hanbok" class="gallery-filter-btn px-3 py-1.5 rounded-full text-xs font-medium bg-white text-[#6B5344] border border-[#E2D6C5] hover:bg-[#F3ECE1] transition">전통 한복 (6)</button>
-        <button type="button" data-filter="winter" class="gallery-filter-btn px-3 py-1.5 rounded-full text-xs font-medium bg-white text-[#6B5344] border border-[#E2D6C5] hover:bg-[#F3ECE1] transition">겨울 천사 (6)</button>
+        <button type="button" data-filter="cottage" class="gallery-filter-btn px-3 py-1.5 rounded-full text-xs font-medium bg-white text-[#6B5344] border border-[#E2D6C5] hover:bg-[#F3ECE1] transition">코티지 (8)</button>
+        <button type="button" data-filter="hanbok" class="gallery-filter-btn px-3 py-1.5 rounded-full text-xs font-medium bg-white text-[#6B5344] border border-[#E2D6C5] hover:bg-[#F3ECE1] transition">돌사진 (5)</button>
+        <button type="button" data-filter="christmas" class="gallery-filter-btn px-3 py-1.5 rounded-full text-xs font-medium bg-white text-[#6B5344] border border-[#E2D6C5] hover:bg-[#F3ECE1] transition">크리스마스 (5)</button>
       </div>
 
       <!-- 갤러리 그리드 -->
@@ -541,112 +541,112 @@
 
       const PHOTOS = [
         {
-                "id": "p1",
-                "src": "photo/01.jpg",
-                "category": "forest",
-                "caption": "숲속 동화 · 아린이 돌사진 #1"
-        },
-        {
-                "id": "p2",
-                "src": "photo/02.jpg",
-                "category": "forest",
-                "caption": "숲속 동화 · 아린이 돌사진 #2"
-        },
-        {
-                "id": "p3",
-                "src": "photo/03.jpg",
-                "category": "forest",
-                "caption": "숲속 동화 · 아린이 돌사진 #3"
-        },
-        {
-                "id": "p4",
-                "src": "photo/04.jpg",
-                "category": "forest",
-                "caption": "숲속 동화 · 아린이 돌사진 #4"
-        },
-        {
-                "id": "p5",
-                "src": "photo/05.jpg",
-                "category": "forest",
-                "caption": "숲속 동화 · 아린이 돌사진 #5"
-        },
-        {
                 "id": "p6",
                 "src": "photo/06.jpg",
-                "category": "forest",
-                "caption": "숲속 동화 · 아린이 돌사진 #6"
+                "category": "cottage",
+                "caption": "코티지 · 아린이 #1"
         },
         {
                 "id": "p7",
                 "src": "photo/07.jpg",
-                "category": "hanbok",
-                "caption": "전통 한복 · 아린이 돌사진 #7"
+                "category": "cottage",
+                "caption": "코티지 · 아린이 #2"
         },
         {
                 "id": "p8",
                 "src": "photo/08.jpg",
-                "category": "hanbok",
-                "caption": "전통 한복 · 아린이 돌사진 #8"
+                "category": "cottage",
+                "caption": "코티지 · 아린이 #3"
         },
         {
                 "id": "p9",
                 "src": "photo/09.jpg",
-                "category": "hanbok",
-                "caption": "전통 한복 · 아린이 돌사진 #9"
+                "category": "cottage",
+                "caption": "코티지 · 아린이 #4"
         },
         {
                 "id": "p10",
                 "src": "photo/10.jpg",
-                "category": "hanbok",
-                "caption": "전통 한복 · 아린이 돌사진 #10"
+                "category": "cottage",
+                "caption": "코티지 · 아린이 #5"
         },
         {
                 "id": "p11",
                 "src": "photo/11.jpg",
-                "category": "hanbok",
-                "caption": "전통 한복 · 아린이 돌사진 #11"
+                "category": "cottage",
+                "caption": "코티지 · 아린이 #6"
         },
         {
                 "id": "p12",
                 "src": "photo/12.jpg",
-                "category": "hanbok",
-                "caption": "전통 한복 · 아린이 돌사진 #12"
+                "category": "cottage",
+                "caption": "코티지 · 아린이 #7"
         },
         {
                 "id": "p13",
                 "src": "photo/13.jpg",
-                "category": "winter",
-                "caption": "겨울 천사 · 아린이 돌사진 #13"
+                "category": "cottage",
+                "caption": "코티지 · 아린이 #8"
         },
         {
                 "id": "p14",
                 "src": "photo/14.jpg",
-                "category": "winter",
-                "caption": "겨울 천사 · 아린이 돌사진 #14"
+                "category": "hanbok",
+                "caption": "돌사진 · 아린이 #1"
         },
         {
                 "id": "p15",
                 "src": "photo/15.jpg",
-                "category": "winter",
-                "caption": "겨울 천사 · 아린이 돌사진 #15"
+                "category": "hanbok",
+                "caption": "돌사진 · 아린이 #2"
         },
         {
                 "id": "p16",
                 "src": "photo/16.jpg",
-                "category": "winter",
-                "caption": "겨울 천사 · 아린이 돌사진 #16"
+                "category": "hanbok",
+                "caption": "돌사진 · 아린이 #3"
         },
         {
                 "id": "p17",
                 "src": "photo/17.jpg",
-                "category": "winter",
-                "caption": "겨울 천사 · 아린이 돌사진 #17"
+                "category": "hanbok",
+                "caption": "돌사진 · 아린이 #4"
         },
         {
                 "id": "p18",
                 "src": "photo/18.jpg",
-                "category": "winter",
-                "caption": "겨울 천사 · 아린이 돌사진 #18"
+                "category": "hanbok",
+                "caption": "돌사진 · 아린이 #5"
+        },
+        {
+                "id": "p1",
+                "src": "photo/01.jpg",
+                "category": "christmas",
+                "caption": "크리스마스 · 아린이 #1"
+        },
+        {
+                "id": "p2",
+                "src": "photo/02.jpg",
+                "category": "christmas",
+                "caption": "크리스마스 · 아린이 #2"
+        },
+        {
+                "id": "p3",
+                "src": "photo/03.jpg",
+                "category": "christmas",
+                "caption": "크리스마스 · 아린이 #3"
+        },
+        {
+                "id": "p4",
+                "src": "photo/04.jpg",
+                "category": "christmas",
+                "caption": "크리스마스 · 아린이 #4"
+        },
+        {
+                "id": "p5",
+                "src": "photo/05.jpg",
+                "category": "christmas",
+                "caption": "크리스마스 · 아린이 #5"
         }
 ];
 
